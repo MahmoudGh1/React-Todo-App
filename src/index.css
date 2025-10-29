@@ -1,0 +1,143 @@
+:root {
+  --color-bg: #000d1a;
+  --color-surface: #026cb3;
+  --color-primary: #eb8525;
+  --color-primary-hover: #1e40af;
+  --color-accent: #e5e7eb;
+  --color-text: #111827;
+  --color-text-hover: #11182785;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-danger: #ef4444;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+html, body{
+    height: 100%;
+    width: 100%;
+}
+
+body{
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    display: flex;
+    gap: 30px;
+    justify-content: center;    
+}
+
+#root{
+    width: 30%;
+}
+
+.MainComponent{
+    display: flex;
+    flex-flow: column nowrap;
+    text-align: center;
+    padding: 20px 0;
+    gap: 50px;
+}
+
+.MainComponent > h1{
+    color: white;
+    font-size: 4rem;
+    background: linear-gradient(270deg, red, green, orange, yellow, blue, violet, indigo);
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rand 10s linear infinite alternate;
+}
+
+@keyframes rand{
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+
+
+.todo-Wrapper {
+  background-color: var(--color-surface);
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 15px;
+  text-align: center;
+  align-items: center; 
+  padding: 20px;       
+  border: 3px solid var(--color-border);
+  border-radius: 8px;  
+}
+
+
+.todo-Wrapper h1{
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.todoForm{
+    width: 100%;
+}
+
+.todo-input{
+    padding: 10px;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    width: 75%;
+    font-weight: bold;
+}
+
+.todo-input::placeholder{
+    font-weight: bold;
+}
+
+.todo-btn{
+    padding: 11px 22px;
+    border: none;
+    font-size: 1.1rem;
+    width: 25%;
+    cursor: pointer;
+    color: white;
+    background-color: var(--color-primary);
+}
+
+.todo-btn:hover{
+    background-color: var(--color-primary-hover);
+}
+
+.todo {
+  background-color: var(--color-accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 4px;
+  width: 100%;
+  font-weight: bold;
+  font-size: 1.1rem;
+  letter-spacing: 5px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.todo:hover{
+    transform: scale(1.01);
+}
+.todo > div > svg.fa-trash-can:hover{
+    color: var(--color-danger);
+}
+
+.todo > div > svg.fa-pen-to-square:hover{
+    color: var(--color-primary-hover);
+}
+
+.todo .completed{
+    text-decoration: line-through;
+    color: var(--color-text-hover);
+}
+
